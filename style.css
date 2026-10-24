@@ -2569,3 +2569,16 @@ iframe {
 }
 
 @media (min-width: 1025px) { .svc-grid--4 { grid-template-columns: repeat(4, 1fr); } }
+
+/* Libellé unique « première installation + formation + inventaire » */
+.no-short { display: none; }
+@media (max-width: 1280px) and (min-width: 1001px) {
+  .no-full { display: none; }
+  .no-short { display: inline; }
+}
+@media (max-width: 768px) {
+  .promo-bar-link { max-width: 100%; white-space: normal; text-align: center; line-height: 1.25; font-size: 0.7rem; }
+}
+@media (max-width: 380px) {
+  .promo-bar-link { font-size: 0.64rem; padding: 7px 10px; }
+}
