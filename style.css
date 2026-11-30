@@ -2385,17 +2385,39 @@ iframe {
   .screens-section { padding: 44px 14px; }
 }
 
-/* Capture du hero : desktop par défaut, bascule sur la vue mobile en dessous de 1024px */
-.hero-shot { position: relative; }
+/* Capture du hero : ordinateur + téléphone affichés ensemble, à toutes les tailles */
+.hero-shot { position: relative; padding: 0 7% 0 0; }
 .hero-shot .browser-frame { max-width: 100%; box-shadow: 0 30px 60px -10px rgba(0,0,0,0.35); }
-.hero-shot-mobile { display: none; margin: 0 auto; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.3)); }
+.hero-shot .hero-shot-mobile {
+  position: absolute; right: 0; top: 18%;
+  width: 20%; max-width: 170px; margin: 0;
+  filter: drop-shadow(0 20px 40px rgba(0,0,0,0.35));
+  z-index: 2;
+}
 .hero-shot-mobile img { display: block; width: 100%; height: auto; }
+.hero-shot-mobile .shot-expand { display: none; }
+.hero-devices {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin: 16px 0 0; padding: 0;
+}
+.hero-devices span {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(255,255,255,0.28);
+  color: var(--white);
+  font-size: 0.76rem; font-weight: 700;
+}
+.hero-devices i { font-style: normal; font-size: 1rem; line-height: 1; }
 @media (max-width: 1024px) {
-  .hero-shot-desktop { display: none; }
-  .hero-shot-mobile { display: block; width: 62%; max-width: 320px; }
+  .hero-shot { padding-right: 9%; }
+  .hero-shot .hero-shot-mobile { width: 24%; top: 14%; }
 }
 @media (max-width: 420px) {
-  .hero-shot-mobile { width: 74%; max-width: 280px; }
+  .hero-shot { padding-right: 10%; }
+  .hero-shot .hero-shot-mobile { width: 27%; top: 10%; }
+  .hero-devices span { font-size: 0.72rem; padding: 5px 10px; }
 }
 
 /* Bouton plein écran + visionneuse (captures d'écran) */
@@ -2581,4 +2603,105 @@ iframe {
 }
 @media (max-width: 380px) {
   .promo-bar-link { font-size: 0.64rem; padding: 7px 10px; }
+}
+
+/* ===== Drapeaux : présence dans les 54 pays d'Afrique ===== */
+.flags-block {
+  margin-top: 56px;
+  padding: 40px 32px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+.flags-title {
+  text-align: center;
+  font-family: 'Urbanist', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 28px;
+}
+.flags-title strong {
+  background: var(--grad-orange-h);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.flags-legend {
+  display: flex; justify-content: center; gap: 18px; flex-wrap: wrap;
+  margin: -14px 0 28px; font-size: 0.8rem;
+}
+.flags-legend span::before {
+  content: ""; display: inline-block; width: 10px; height: 10px;
+  border-radius: 3px; margin-right: 6px; vertical-align: -1px;
+}
+.flags-legend .flag-lang::before { background: var(--ink-soft); }
+.flags-legend .flag-cur::before { background: var(--green-2); }
+.flags-grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+.flags-grid li {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  text-align: center;
+  padding: 14px 8px 12px;
+  min-width: 0; overflow-wrap: anywhere;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+.flags-grid li:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.flags-grid img {
+  width: 48px; height: 32px; object-fit: cover;
+  border-radius: 4px; margin-bottom: 4px;
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.08), var(--shadow-sm);
+}
+.flags-grid .flag-name {
+  font-family: 'Urbanist', sans-serif;
+  font-size: 0.88rem; font-weight: 800; line-height: 1.2;
+  color: var(--ink-deep);
+}
+.flag-lang { font-size: 0.74rem; line-height: 1.3; color: var(--ink-soft); }
+.flag-cur { font-size: 0.74rem; line-height: 1.3; font-weight: 700; color: var(--green-2); }
+@media (max-width: 1024px) {
+  .flags-grid { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 768px) {
+  .flags-block { margin-top: 40px; padding: 28px 14px; }
+  .flags-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+}
+@media (max-width: 520px) {
+  .flags-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .flags-grid img { width: 40px; height: 27px; }
+}
+.pricing-grid--1 { grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; }
+.hero-shot-desktop .shot-expand { right: auto; left: 12px; }
+
+/* Mention "hors connexion" */
+.offline-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-top: 16px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--green-soft);
+  border: 1px solid var(--line);
+  color: var(--green-1);
+  font-size: 0.8rem; font-weight: 700;
+  text-decoration: none;
+}
+a.offline-chip:hover { border-color: var(--green-3); }
+.offline-note {
+  text-align: center; max-width: 640px;
+  margin: 28px auto 0;
+  font-size: 0.9rem; color: var(--muted);
+}
+.compare-table td.net { color: var(--muted); font-size: 0.82rem; font-weight: 600; }
+.net-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 14px; margin: 4px 0 22px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-soft); border: 1px solid var(--line);
+  color: var(--ink-soft); font-size: 0.8rem; font-weight: 700;
 }
