@@ -2385,20 +2385,76 @@ iframe {
   .screens-section { padding: 44px 14px; }
 }
 
-/* Capture du hero : ordinateur + téléphone affichés ensemble, à toutes les tailles */
-.hero-shot { position: relative; padding: 0 7% 0 0; }
-.hero-shot .browser-frame { max-width: 100%; box-shadow: 0 30px 60px -10px rgba(0,0,0,0.35); }
+/* Capture du hero : moniteur de bureau + tablette + téléphone, à toutes les tailles */
+.hero-shot { position: relative; }
+.hero-stage { position: relative; padding: 0 10% 12% 12%; }
+
+/* Moniteur de bureau : écran à bordure noire, menton, pied et socle */
+.device-monitor { position: relative; z-index: 1; filter: drop-shadow(0 30px 40px rgba(0,0,0,0.35)); }
+.monitor-screen {
+  background: #0d0f12;
+  border: clamp(6px, 0.9vw, 12px) solid #0d0f12;
+  border-bottom: 0;
+  border-radius: clamp(8px, 1.1vw, 14px) clamp(8px, 1.1vw, 14px) 0 0;
+  overflow: hidden;
+}
+.monitor-screen img { display: block; width: 100%; height: auto; border-radius: 3px; }
+.monitor-chin {
+  height: clamp(14px, 2vw, 26px);
+  background: linear-gradient(#1d2026, #2a2e36);
+  border-radius: 0 0 clamp(8px, 1.1vw, 14px) clamp(8px, 1.1vw, 14px);
+  position: relative;
+}
+.monitor-chin::after {
+  content: ""; position: absolute; left: 50%; top: 50%;
+  width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%;
+  background: #5b6270;
+}
+.monitor-neck {
+  width: 14%; height: clamp(22px, 4.5vw, 58px); margin: 0 auto;
+  background: linear-gradient(90deg, #9aa1ab, #e3e6ea 45%, #b9bec6);
+  clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%);
+}
+.monitor-foot {
+  width: 38%; height: clamp(6px, 0.9vw, 11px); margin: 0 auto;
+  background: linear-gradient(#e3e6ea, #9aa1ab);
+  border-radius: 6px 6px 3px 3px;
+}
+
+/* Tablette (paysage 16:10) : bordure noire épaisse et régulière, caméra frontale centrée en haut.
+   La capture garde toute sa largeur ; le reste de l'écran prolonge le fond de l'application. */
+.device-tablet {
+  position: absolute; left: 0; bottom: 0; z-index: 2;
+  width: 44%;
+  padding: 3.4%;
+  background: linear-gradient(145deg, #23272e, #0d0f12 40%);
+  border-radius: clamp(14px, 2.2vw, 30px);
+  box-shadow: 0 0 0 2px #4a505a, 0 0 0 4px #1a1d22, 0 26px 48px -8px rgba(0,0,0,0.5);
+}
+.device-tablet::before {
+  content: ""; position: absolute; left: 50%; top: 1.6%;
+  width: 6px; height: 6px; margin-left: -3px; border-radius: 50%;
+  background: #2f3540; box-shadow: inset 0 0 0 1.5px #151820;
+}
+.tablet-screen {
+  aspect-ratio: 16 / 10; overflow: hidden;
+  border-radius: clamp(3px, 0.5vw, 6px);
+  background: linear-gradient(90deg, #fff 3.7%, #e8ebee 3.7%, #e8ebee 3.8%, #f7f9f8 3.8%);
+}
+.tablet-screen img { display: block; width: 100%; height: auto; }
+
+/* Téléphone (la capture contient déjà le cadre) */
 .hero-shot .hero-shot-mobile {
-  position: absolute; right: 0; top: 18%;
-  width: 20%; max-width: 170px; margin: 0;
+  position: absolute; right: 0; top: 14%;
+  width: 21%; max-width: 180px; margin: 0;
   filter: drop-shadow(0 20px 40px rgba(0,0,0,0.35));
-  z-index: 2;
+  z-index: 3;
 }
 .hero-shot-mobile img { display: block; width: 100%; height: auto; }
 .hero-shot-mobile .shot-expand { display: none; }
 .hero-devices {
   display: flex; flex-wrap: wrap; gap: 8px;
-  margin: 16px 0 0; padding: 0;
+  margin: 18px 0 0; padding: 0;
 }
 .hero-devices span {
   display: inline-flex; align-items: center; gap: 8px;
@@ -2411,12 +2467,14 @@ iframe {
 }
 .hero-devices i { font-style: normal; font-size: 1rem; line-height: 1; }
 @media (max-width: 1024px) {
-  .hero-shot { padding-right: 9%; }
-  .hero-shot .hero-shot-mobile { width: 24%; top: 14%; }
+  .hero-stage { padding: 0 11% 13% 12%; }
+  .hero-shot .hero-shot-mobile { width: 23%; top: 10%; }
+  .hero-devices { justify-content: center; }
 }
 @media (max-width: 420px) {
-  .hero-shot { padding-right: 10%; }
-  .hero-shot .hero-shot-mobile { width: 27%; top: 10%; }
+  .hero-stage { padding: 0 12% 15% 10%; }
+  .device-tablet { width: 48%; }
+  .hero-shot .hero-shot-mobile { width: 25%; top: 8%; }
   .hero-devices span { font-size: 0.72rem; padding: 5px 10px; }
 }
 
